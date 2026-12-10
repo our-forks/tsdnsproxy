@@ -58,6 +58,7 @@ function table(headers, rows) {
 function join(list) { return (list || []).join(", "); }
 
 function ruleTarget(r) {
+  if (r.nxdomain) return "NXDOMAIN";
   if (r.static) return [].concat(r.static.a || [], r.static.aaaa || []).join(" ");
   if (r.ipnames) return "site " + r.ipnames.site_id;
   return join(r.backends) || "default";
